@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlx-fast-kernels"
+version = "0.1.0"
+description = "Fast Metal quantization and LLM kernel utilities, FP16 alignment and norm-dtype guards, fused QK-Norm+RoPE, and single-pass STE layers for Apple Silicon MLX."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "yacineboop" }
+]
+keywords = [
+  "mlx",
+  "apple-silicon",
+  "metal",
+  "kernels",
+  "quantization",
+  "mxfp8",
+  "mxfp4",
+  "nvfp4",
+  "rope",
+  "rmsnorm",
+  "ste",
+  "qat",
+  "mlx-lm",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "mlx>=0.32.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yacineboop/mlx-fast-kernels"
+Repository = "https://github.com/yacineboop/mlx-fast-kernels"
+Issues = "https://github.com/yacineboop/mlx-fast-kernels/issues"
+
+[project.optional-dependencies]
+lm = ["mlx-lm>=0.20.0"]
+dev = ["numpy>=1.26.0", "pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mlx_fast_kernels*"]
+exclude = ["._*", "**/._*", "tests*", "examples*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["._*", "**/._*"]
